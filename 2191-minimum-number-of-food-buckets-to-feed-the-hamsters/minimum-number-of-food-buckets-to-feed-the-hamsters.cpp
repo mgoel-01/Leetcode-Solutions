@@ -3,9 +3,6 @@ public:
     int minimumBuckets(string hamsters) {
         int n=hamsters.size();
         string check="H"+hamsters+"H";
-        for(int i=1;i<=n;i++){
-            if(check[i+1]=='H' && check[i]=='H' && check[i-1]=='H')return -1;
-        }
         int ans=0;
         for(int i=1;i<=n;i++){
             if(check[i]=='H'){
@@ -19,6 +16,7 @@ public:
                     ans++;
                     continue;
                 }
+                else return -1;
             }
         }
         return ans;
